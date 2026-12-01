@@ -9,7 +9,7 @@ function About() {
     const latestEducation = education[0];
 
     return (
-        <div className="condiv about">
+        <div className="condiv about" id="content" tabIndex={-1}>
             <h1 className="section-title">About Me</h1>
             <div className="about-grid">
                 <div className="about-copy">

@@ -74,7 +74,7 @@ function PastaPassTracker() {
     const weightChange = latestWeight != null ? latestWeight - startingWeight : null;
 
     return (
-        <div className="condiv">
+        <div className="condiv" id="content" tabIndex={-1}>
             <h1 className="section-title">Alex Pasta Pass Tracker</h1>
 
             <div className="pass-info-card">

@@ -1,0 +1,22 @@
+# Reece Lardy
+
+> Portfolio of Reece Lardy, a software engineer and startup co-founder based in Minneapolis, MN. He has 5+ years of experience turning ambiguous business problems into shipped production platforms on Azure and AWS, and is now focused on agentic developer tooling and AI-driven engineering workflows. Open to new roles.
+
+This site is the public record of his work. The resume PDF is the most complete summary, and the pages below cover the same material in more detail.
+
+## Resume
+
+- [Resume (PDF)](https://reecelardy.lol/Reece_Lardy_Resume.pdf): One-page resume, 2026 edition
+
+## Pages
+
+- [About](https://reecelardy.lol/about): Background, current focus, and most recent role
+- [Experience](https://reecelardy.lol/experience): ThermalHaven (co-founder and software lead, Dec 2025 to present), Northmarq (lead software engineer, Mar 2026 to Nov 2026), Sportradar (software engineer, Aug 2021 to Mar 2026), and earlier internships
+- [Education](https://reecelardy.lol/education): B.S. in Computer Engineering, University of Wisconsin-Madison, 2021
+- [Projects](https://reecelardy.lol/projects): Featured projects and university projects, with stacks and links
+- [Contact](https://reecelardy.lol/contact): Email, LinkedIn, GitHub, and Instagram
+
+## Optional
+
+- [What I'm Listening To](https://reecelardy.lol/listening-to): A live Spotify page showing the current track and the last 10 played, built on a small Cloud Function
+- [Pasta Pass Tracker](https://reecelardy.lol/pasta-pass-tracker): A side project that tracks one Olive Garden Never-Ending Pasta Pass season from a public Google Sheet

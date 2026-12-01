@@ -6,7 +6,7 @@ function Education() {
     const { education } = useResumeSheet();
 
     return (
-        <div className="condiv">
+        <div className="condiv" id="content" tabIndex={-1}>
             <h1 className="section-title">Education</h1>
 
             {education.length === 0 ? (

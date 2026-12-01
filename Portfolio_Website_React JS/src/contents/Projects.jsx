@@ -8,7 +8,7 @@ function Projects() {
     const { projects } = useResumeSheet();
 
     return (
-        <div className="condiv">
+        <div className="condiv" id="content" tabIndex={-1}>
             <h1 className="section-title">Projects</h1>
 
             <h2 className="subsection-title">Featured</h2>

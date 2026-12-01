@@ -111,7 +111,7 @@ function Navbar() {
                                 exact={navItem.exact}
                             />
                         ))}
-                        <li className="nav-divider" role="separator"></li>
+                        <li className="nav-divider" aria-hidden="true"></li>
                         <li className="nav-label">Side projects</li>
                         {FUN_NAV_ITEMS.map((navItem) => (
                             <Navitem

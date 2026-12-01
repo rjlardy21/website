@@ -6,7 +6,7 @@ function Experience() {
     const { experience } = useResumeSheet();
 
     return (
-        <div className="condiv">
+        <div className="condiv" id="content" tabIndex={-1}>
             <h1 className="section-title">Experience</h1>
 
             {experience.length === 0 ? (

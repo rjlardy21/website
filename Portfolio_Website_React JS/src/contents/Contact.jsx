@@ -30,7 +30,7 @@ const CONTACT_LINKS = [
 
 function Contact() {
     return (
-        <div className="condiv contact">
+        <div className="condiv contact" id="content" tabIndex={-1}>
             <h1 className="section-title">Contact</h1>
             <StatusBadge className="contact-status" />
             <p className="section-intro">

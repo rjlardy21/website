@@ -2542,3 +2542,8 @@ i.fas svg,
 i.fab svg {
     display: block;
 }
+
+/* The page container takes focus from the skip link; it needs no ring of its own */
+.condiv:focus {
+    outline: none;
+}

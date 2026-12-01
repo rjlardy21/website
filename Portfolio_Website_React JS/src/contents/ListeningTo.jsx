@@ -27,7 +27,7 @@ function ListeningTo() {
     const history = (latestIsCard ? recent.slice(1) : recent).slice(0, 10);
 
     return (
-        <div className="condiv">
+        <div className="condiv" id="content" tabIndex={-1}>
             <h1 className="section-title">What I&apos;m Listening To</h1>
 
             {status === 'loading' && <p className="section-intro">Checking Spotify&hellip;</p>}

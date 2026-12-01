@@ -104,7 +104,7 @@ function Home() {
     };
 
     return (
-        <div className="condiv home">
+        <div className="condiv home" id="content" tabIndex={-1}>
             <div className="hero-video-bg" aria-hidden="true">
                 {!reducedMotion && videoReady && (
                     <video
