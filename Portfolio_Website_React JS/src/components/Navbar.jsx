@@ -40,7 +40,7 @@ function Navbar() {
         }
         const listBox = list.getBoundingClientRect();
         const activeBox = active.getBoundingClientRect();
-        setHighlight({ top: activeBox.top - listBox.top, height: activeBox.height });
+        setHighlight({ top: activeBox.top - listBox.top + list.scrollTop, height: activeBox.height });
     }, []);
 
     useEffect(() => {
@@ -122,10 +122,12 @@ function Navbar() {
                             />
                         ))}
                     </ul>
-                    <a className="nav-resume" href="/Reece_Lardy_Resume.pdf" download="Reece_Lardy_Resume.pdf">
-                        <i className="fas fa-download"></i> Resume
-                    </a>
-                    <Social />
+                    <div className="nav-foot">
+                        <a className="nav-resume" href="/Reece_Lardy_Resume.pdf" download="Reece_Lardy_Resume.pdf">
+                            <i className="fas fa-download"></i> Download resume
+                        </a>
+                        <Social />
+                    </div>
                 </div>
             </nav>
         </>

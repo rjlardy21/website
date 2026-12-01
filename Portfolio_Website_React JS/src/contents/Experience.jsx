@@ -7,7 +7,6 @@ function Experience() {
 
     return (
         <div className="condiv">
-            <p className="eyebrow">Where I&apos;ve worked</p>
             <h1 className="section-title">Experience</h1>
 
             {experience.length === 0 ? (

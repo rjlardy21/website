@@ -9,7 +9,6 @@ function Projects() {
 
     return (
         <div className="condiv">
-            <p className="eyebrow">Things I&apos;ve built</p>
             <h1 className="section-title">Projects</h1>
 
             <h2 className="subsection-title">Featured</h2>

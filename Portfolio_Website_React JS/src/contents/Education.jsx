@@ -7,7 +7,6 @@ function Education() {
 
     return (
         <div className="condiv">
-            <p className="eyebrow">Academic background</p>
             <h1 className="section-title">Education</h1>
 
             {education.length === 0 ? (

@@ -211,7 +211,6 @@ nav ul {
     right: 0;
     border-radius: var(--radius-sm);
     background: var(--accent-soft);
-    border-left: 2px solid var(--accent);
     pointer-events: none;
     transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), height 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -242,8 +241,7 @@ nav ul li a {
     font-size: 0.95rem;
     font-weight: 500;
     color: var(--text-secondary);
-    border-left: 2px solid transparent;
-    transition: color var(--transition), background var(--transition), border-color var(--transition);
+    transition: color var(--transition), background var(--transition);
 }
 
 nav ul li a i {
@@ -2239,4 +2237,291 @@ nav :focus-visible,
         border-color: var(--accent);
         background: var(--surface-hover);
     }
+}
+
+/* ---------- Sidebar refinement ---------- */
+
+/* Brand: a bigger mark and a plain sans role line (monospace is for code) */
+.brand-mark {
+    width: 48px;
+    height: 48px;
+    box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.brand-text strong {
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+.brand-text small {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+}
+
+/* Groups are separated by space, not by a rule */
+nav ul {
+    gap: 2px;
+}
+
+.nav-label {
+    margin: 0;
+    padding: 0 12px 8px;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.nav-divider {
+    height: 22px;
+    margin: 0;
+    background: none;
+}
+
+/* Links: quick color change, a full-tint active state, no side bar */
+nav ul li a {
+    gap: 12px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    transition: color 140ms var(--ease-out), background 140ms var(--ease-out);
+}
+
+nav ul li a:hover {
+    color: var(--text);
+    background: rgba(238, 242, 250, 0.06);
+}
+
+nav ul li a.active {
+    color: var(--text);
+    font-weight: 600;
+}
+
+nav ul li a.active i {
+    color: var(--accent-2);
+}
+
+.nav-highlight {
+    border: 1px solid rgba(167, 139, 250, 0.34);
+    border-radius: 10px;
+    background: var(--accent-soft);
+}
+
+/* Bottom block: one primary action, then four equal contact buttons */
+.nav-foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 24px;
+}
+
+.nav-foot .nav-resume {
+    margin: 0;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.92rem;
+    font-weight: 650;
+    transition: background 140ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.nav-foot .social {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-foot .social a {
+    width: auto;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(238, 242, 250, 0.03);
+    transition: color 140ms var(--ease-out), border-color 140ms var(--ease-out), background 140ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .nav-foot .nav-resume:hover {
+        background: var(--accent-strong);
+        color: var(--on-accent);
+        border-color: transparent;
+    }
+
+    .nav-foot .social a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        transform: none;
+    }
+}
+
+.nav-foot .social a:active {
+    transform: scale(0.96);
+}
+
+/* Desktop sidebar: tighter frame and a scroll fallback on short windows */
+@media (min-width: 901px) {
+    nav {
+        padding: 32px 20px 24px;
+    }
+
+    .nav-collapsible {
+        margin-top: 36px;
+        min-height: 0;
+    }
+
+    /* On a short window the links scroll; the action block below stays put */
+    nav ul {
+        flex: 0 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-strong) transparent;
+    }
+
+    .nav-foot {
+        flex-shrink: 0;
+    }
+
+    nav ul li a {
+        padding: 10px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    nav ul li a,
+    .nav-foot .nav-resume,
+    .nav-foot .social a {
+        transition: color 100ms linear, background 100ms linear, border-color 100ms linear;
+    }
+}
+
+@media (max-width: 900px) {
+    .nav-foot .social a {
+        height: 44px;
+    }
+}
+
+/* ---------- Page refinement ---------- */
+
+/* Page titles carry their own weight: no label above them */
+.section-title {
+    font-size: clamp(2rem, 1.6rem + 1.2vw, 2.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+/* About: the facts read as one quiet list, not a stack of icon cards */
+.about-facts {
+    display: block;
+    position: sticky;
+    top: 96px;
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid var(--border-strong);
+}
+
+.fact-row {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.fact-row dt {
+    margin-bottom: 4px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.fact-row dd {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.fact-row .status-dot {
+    margin-right: 8px;
+}
+
+/* Entries and featured projects are not links, so they do not lift on hover */
+.widecard:hover,
+.summarycard:hover {
+    transform: none;
+    box-shadow: none;
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.featured-card.is-visible:hover,
+.featured-card.is-visible:active {
+    transform: none;
+    box-shadow: none;
+    border-color: rgba(124, 58, 237, 0.3);
+}
+
+.stat-tile:hover {
+    transform: none;
+}
+
+.timeline-item:hover::before {
+    background: var(--bg);
+}
+
+.timeline-item:first-child:hover::before {
+    background: var(--cyan);
+}
+
+/* Entries: calmer dates, a readable line length, and a quieter marker */
+.widecard {
+    padding: 24px 28px;
+    border-radius: 14px;
+}
+
+.date-range {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.entry-bullets li {
+    max-width: 72ch;
+}
+
+.entry-bullets li::before {
+    width: 5px;
+    height: 5px;
+    background: var(--tertiary);
+}
+
+/* Labels that are not code or data use the sans face */
+.featured-stack {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.contact-card-text small {
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 600;
+}
+
+/* Stat tiles fill each row, so a fifth tile never sits alone */
+.stat-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.stat-tile {
+    flex: 1 1 150px;
+    padding: 20px;
 }

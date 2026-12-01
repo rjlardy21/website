@@ -75,7 +75,6 @@ function PastaPassTracker() {
 
     return (
         <div className="condiv">
-            <p className="eyebrow">Side project</p>
             <h1 className="section-title">Alex Pasta Pass Tracker</h1>
 
             <div className="pass-info-card">

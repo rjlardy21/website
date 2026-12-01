@@ -27,7 +27,6 @@ function ListeningTo() {
 
     return (
         <div className="condiv">
-            <p className="eyebrow">Side project</p>
             <h1 className="section-title">What I&apos;m Listening To</h1>
 
             {status === 'loading' && <p className="section-intro">Checking Spotify&hellip;</p>}
