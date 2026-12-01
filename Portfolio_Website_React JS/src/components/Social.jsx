@@ -12,7 +12,7 @@ function Social() {
             <a href="https://instagram.com/rlardy" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                 <i className="fab fa-instagram"></i>
             </a>
-            <a href="mailto:rjlardy21@gmail.com" aria-label="Email">
+            <a href="mailto:ReeceLardyWork@gmail.com" aria-label="Email">
                 <i className="fas fa-envelope"></i>
             </a>
         </div>

@@ -18,7 +18,7 @@ const spotifyRefreshToken = defineSecret('SPOTIFY_REFRESH_TOKEN');
 
 const TOKEN_URL = 'https://accounts.spotify.com/api/token';
 const NOW_PLAYING_URL = 'https://api.spotify.com/v1/me/player/currently-playing';
-const RECENTLY_PLAYED_URL = 'https://api.spotify.com/v1/me/player/recently-played?limit=1';
+const RECENTLY_PLAYED_URL = 'https://api.spotify.com/v1/me/player/recently-played?limit=11';
 
 async function getAccessToken() {
     const clientId = spotifyClientId.value();
@@ -65,9 +65,19 @@ function trackPayload(track, isPlaying, playedAt) {
             albumArt: track.album && track.album.images && track.album.images[0]
                 ? track.album.images[0].url
                 : null,
+            albumArtSmall: track.album && track.album.images && track.album.images.length
+                ? track.album.images[track.album.images.length - 1].url
+                : null,
             url: track.external_urls ? track.external_urls.spotify : null,
         },
     };
+}
+
+function historyPayload(items) {
+    return (items || []).filter((item) => item && item.track).map((item) => ({
+        ...trackPayload(item.track, false, item.played_at).track,
+        playedAt: item.played_at,
+    }));
 }
 
 exports.nowPlaying = onRequest(
@@ -77,38 +87,43 @@ exports.nowPlaying = onRequest(
 
         try {
             const accessToken = await getAccessToken();
+            const headers = { Authorization: `Bearer ${accessToken}` };
 
-            const nowRes = await fetch(NOW_PLAYING_URL, {
-                headers: { Authorization: `Bearer ${accessToken}` },
-            });
-
-            if (nowRes.status === 200) {
-                const nowData = await nowRes.json();
-                if (nowData && nowData.item) {
-                    res.status(200).json(trackPayload(nowData.item, nowData.is_playing, null));
-                    return;
-                }
-            }
-
-            // Nothing currently playing (204 No Content, or an empty payload) -
-            // fall back to the most recently played track.
-            const recentRes = await fetch(RECENTLY_PLAYED_URL, {
-                headers: { Authorization: `Bearer ${accessToken}` },
-            });
+            const [nowRes, recentRes] = await Promise.all([
+                fetch(NOW_PLAYING_URL, { headers }),
+                fetch(RECENTLY_PLAYED_URL, { headers }),
+            ]);
 
             if (!recentRes.ok) {
                 throw new Error(`Spotify recently-played request failed (HTTP ${recentRes.status})`);
             }
 
             const recentData = await recentRes.json();
+            const recent = historyPayload(recentData.items);
+
+            // Currently playing wins; a 204 or an empty payload means nothing is playing.
+            if (nowRes.status === 200) {
+                const nowData = await nowRes.json();
+                if (nowData && nowData.item) {
+                    res.status(200).json({
+                        ...trackPayload(nowData.item, nowData.is_playing, null),
+                        recent,
+                    });
+                    return;
+                }
+            }
+
             const mostRecent = recentData.items && recentData.items[0];
 
             if (!mostRecent) {
-                res.status(200).json({ isPlaying: false, track: null });
+                res.status(200).json({ isPlaying: false, track: null, recent });
                 return;
             }
 
-            res.status(200).json(trackPayload(mostRecent.track, false, mostRecent.played_at));
+            res.status(200).json({
+                ...trackPayload(mostRecent.track, false, mostRecent.played_at),
+                recent,
+            });
         } catch (err) {
             res.status(502).json({ error: err.message });
         }

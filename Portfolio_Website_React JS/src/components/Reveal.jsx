@@ -1,42 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
-
-const canObserve =
-    typeof window !== 'undefined' &&
-    'IntersectionObserver' in window &&
-    !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+import React from 'react';
 
 /**
- * Fades and lifts its children in the first time they scroll into view.
- * Without IntersectionObserver (or with reduced motion) it renders visible at once.
+ * Keeps the `Reveal` API used across the pages, but renders its children at
+ * once. Cards and rows that fade in as they scroll into view make pages feel
+ * slow on every visit, so only the homepage hero animates (once, on load).
+ * The `is-visible` class stays because the card hover styles key off it.
  */
-function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }) {
-    const ref = useRef(null);
-    const [visible, setVisible] = useState(!canObserve);
-
-    useEffect(() => {
-        if (visible) return undefined;
-        const el = ref.current;
-        if (!el) return undefined;
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setVisible(true);
-                    observer.disconnect();
-                }
-            },
-            { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
-        );
-        observer.observe(el);
-        return () => observer.disconnect();
-    }, [visible]);
-
+function Reveal({ as: Tag = 'div', delay, className = '', children, ...rest }) {
     return (
-        <Tag
-            ref={ref}
-            className={`reveal-on-scroll${visible ? ' is-visible' : ''} ${className}`.trim()}
-            style={{ transitionDelay: visible ? `${delay}ms` : '0ms' }}
-            {...rest}
-        >
+        <Tag className={`is-visible ${className}`.trim()} {...rest}>
             {children}
         </Tag>
     );

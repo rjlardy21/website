@@ -15,6 +15,10 @@ export function useNowPlaying() {
                 // dev, which has no /api routes at all) the SPA's index.html
                 // served as a fallback for the unmatched route.
                 const contentType = res.headers.get('content-type') || '';
+                if (res.status >= 500 && !contentType.includes('application/json')) {
+                    // The hosting layer could not reach the function at all.
+                    throw new Error('unavailable');
+                }
                 if (res.status === 404 || !contentType.includes('application/json')) {
                     throw new Error('not-configured');
                 }
@@ -30,8 +34,9 @@ export function useNowPlaying() {
                 setState({ status: 'ready', data, error: null });
             })
             .catch((err) => {
+                const known = ['not-configured', 'unavailable'];
                 setState({
-                    status: err.message === 'not-configured' ? 'not-configured' : 'error',
+                    status: known.includes(err.message) ? err.message : 'error',
                     data: null,
                     error: err.message,
                 });

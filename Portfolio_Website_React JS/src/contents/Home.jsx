@@ -108,9 +108,9 @@ function Home() {
                         </span>
                     </div>
                     <p className="hero-tagline reveal" style={{ '--delay': '320ms' }}>
-                        Clean, maintainable software for ambiguous problems. Solid engineering
-                        fundamentals plus modern AI development, turned into secure, scalable
-                        products.
+                        Software engineer and startup co-founder with 5+ years turning ambiguous
+                        business problems into shipped production platforms on Azure and AWS, now
+                        focused on agentic developer tooling.
                     </p>
                     <div className="hero-actions reveal" style={{ '--delay': '440ms' }}>
                         <a
@@ -123,14 +123,6 @@ function Home() {
                         <Link className="btn btn-secondary" to="/contact">
                             Get in touch
                         </Link>
-                        <a
-                            className="btn btn-secondary"
-                            href="https://github.com/rjlardy21"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i className="fab fa-github"></i> View GitHub
-                        </a>
                     </div>
                 </div>
                 <div className="hero-photo reveal" style={{ '--delay': '0ms' }}>

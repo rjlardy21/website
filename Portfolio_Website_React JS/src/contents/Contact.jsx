@@ -3,7 +3,7 @@ import Reveal from '../components/Reveal';
 import StatusBadge from '../components/StatusBadge';
 
 const CONTACT_LINKS = [
-    { label: 'Email', value: 'rjlardy21@gmail.com', href: 'mailto:rjlardy21@gmail.com', icon: 'fas fa-envelope' },
+    { label: 'Email', value: 'ReeceLardyWork@gmail.com', href: 'mailto:ReeceLardyWork@gmail.com', icon: 'fas fa-envelope' },
     {
         label: 'LinkedIn',
         value: 'in/reecelardy',
@@ -31,11 +31,10 @@ function Contact() {
     return (
         <div className="condiv contact">
             <p className="eyebrow">Let&apos;s talk</p>
-            <h1 className="section-title">Contact Me</h1>
+            <h1 className="section-title">Contact</h1>
             <StatusBadge className="contact-status" />
             <p className="section-intro">
-                If you&apos;re interested in working with me or hiring me, here are the best ways
-                to get in touch:
+                Email is the fastest way to reach me. LinkedIn and GitHub work too.
             </p>
             <div className="contact-grid">
                 {CONTACT_LINKS.map((link, index) => (

@@ -1,25 +1,31 @@
 :root {
     --sidebar-width: 280px;
-    --bg: #0a0e14;
-    --bg-elevated: #0d131c;
-    --surface: #111927;
-    --surface-hover: #16202f;
-    --border: rgba(148, 163, 184, 0.12);
-    --border-strong: rgba(148, 163, 184, 0.28);
-    --text: #e6edf5;
-    --text-secondary: #97a3b6;
-    --text-muted: #8592a8;
-    --accent: #a78bfa;
-    --accent-strong: #c4b5fd;
-    --accent-soft: rgba(167, 139, 250, 0.12);
-    --accent-2: #e879f9;
+    /* Palette: primary #0F172A, secondary #7C3AED, accent #22D3EE, tertiary #A78BFA, background #EDE9FE */
+    --primary: #0f172a;
+    --secondary: #7c3aed;
+    --tertiary: #a78bfa;
+    --cyan: #22d3ee;
+    --bg: #ede9fe;
+    --bg-elevated: #f5f3ff;
+    --surface: #ffffff;
+    --surface-hover: #faf8ff;
+    --border: rgba(15, 23, 42, 0.1);
+    --border-strong: rgba(15, 23, 42, 0.24);
+    --text: #0f172a;
+    --text-secondary: #3a4663;
+    --text-muted: #566280;
+    --accent: #7c3aed;
+    --accent-strong: #6d28d9;
+    --accent-soft: rgba(124, 58, 237, 0.1);
+    --accent-2: #22d3ee;
+    --on-accent: #ffffff;
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace;
     --radius-lg: 16px;
     --radius: 10px;
     --radius-sm: 6px;
-    --shadow-lg: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
-    --shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 20px 40px -24px rgba(15, 23, 42, 0.3);
+    --shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.25);
     --transition: 220ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -41,7 +47,7 @@ body {
 
 ::selection {
     background: var(--accent);
-    color: #1c1030;
+    color: var(--on-accent);
 }
 
 ::-webkit-scrollbar {
@@ -82,9 +88,8 @@ h1, h2, h3, h4, p {
     width: 100vw;
     min-height: 100vh;
     background:
-        radial-gradient(60% 50% at 88% 6%, rgba(167, 139, 250, 0.2), transparent 70%),
-        radial-gradient(55% 45% at 10% 100%, rgba(232, 121, 249, 0.13), transparent 70%),
-        radial-gradient(40% 35% at 60% 55%, rgba(99, 102, 241, 0.07), transparent 70%),
+        radial-gradient(60% 50% at 88% 6%, rgba(167, 139, 250, 0.35), transparent 70%),
+        radial-gradient(55% 45% at 10% 100%, rgba(34, 211, 238, 0.14), transparent 70%),
         var(--bg);
     background-attachment: fixed;
 }
@@ -426,13 +431,14 @@ nav .social a:hover {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #1c1030;
+    background: var(--accent);
+    color: var(--on-accent);
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 24px -10px rgba(167, 139, 250, 0.5);
+    background: var(--accent-strong);
+    box-shadow: 0 12px 24px -10px rgba(124, 58, 237, 0.5);
 }
 
 .btn-secondary {
@@ -476,8 +482,8 @@ nav .social a:hover {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(90deg, rgba(10, 14, 20, 0.5) var(--sidebar-width), rgba(10, 14, 20, 0.86) calc(var(--sidebar-width) + 120px), rgba(10, 14, 20, 0.62) 48%, rgba(10, 14, 20, 0.28) 78%, rgba(10, 14, 20, 0.22) 100%),
-        linear-gradient(180deg, rgba(10, 14, 20, 0) 55%, rgba(10, 14, 20, 0.7) 100%),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.5) var(--sidebar-width), rgba(15, 23, 42, 0.86) calc(var(--sidebar-width) + 120px), rgba(15, 23, 42, 0.62) 48%, rgba(15, 23, 42, 0.28) 78%, rgba(15, 23, 42, 0.22) 100%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0) 55%, rgba(15, 23, 42, 0.7) 100%),
         linear-gradient(135deg, rgba(167, 139, 250, 0.14), rgba(232, 121, 249, 0.08));
 }
 
@@ -582,7 +588,7 @@ nav .social a:hover {
     gap: 8px;
     padding: 6px 14px;
     border-radius: 999px;
-    background: rgba(10, 14, 20, 0.66);
+    background: rgba(15, 23, 42, 0.66);
     border: 1px solid var(--border-strong);
     font-family: var(--font-mono);
     font-size: 0.74rem;
@@ -690,7 +696,7 @@ nav .social a:hover {
     justify-content: center;
     border-radius: 50%;
     border: 1px solid var(--border-strong);
-    background: rgba(10, 14, 20, 0.7);
+    background: rgba(15, 23, 42, 0.7);
     color: var(--text);
     font-size: 0.85rem;
     cursor: pointer;
@@ -788,12 +794,12 @@ nav .social a:hover {
     max-width: 600px;
     line-height: 1.7;
     margin: 0;
-    text-shadow: 0 1px 12px rgba(10, 14, 20, 0.8);
+    text-shadow: 0 1px 12px rgba(15, 23, 42, 0.8);
 }
 
 /* Frosted-glass secondary buttons read better over the moving video */
 .home .btn-secondary {
-    background: rgba(10, 14, 20, 0.5);
+    background: rgba(15, 23, 42, 0.5);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
 }
@@ -831,7 +837,7 @@ nav .social a:hover {
 
     .hero-video-overlay {
         background:
-            linear-gradient(180deg, rgba(10, 14, 20, 0.62) 0%, rgba(10, 14, 20, 0.82) 55%, rgba(10, 14, 20, 0.94) 100%),
+            linear-gradient(180deg, rgba(15, 23, 42, 0.62) 0%, rgba(15, 23, 42, 0.82) 55%, rgba(15, 23, 42, 0.94) 100%),
             linear-gradient(135deg, rgba(167, 139, 250, 0.16), rgba(232, 121, 249, 0.1));
     }
 }
@@ -1410,7 +1416,7 @@ nav .social a:hover {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(10, 14, 20, 0.35), rgba(10, 14, 20, 0.72));
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.72));
     z-index: -1;
     pointer-events: none;
 }
@@ -1611,9 +1617,9 @@ nav .social a:hover {
     gap: 9px;
     padding: 6px 14px;
     border-radius: 999px;
-    background: rgba(34, 197, 94, 0.1);
-    border: 1px solid rgba(74, 222, 128, 0.35);
-    color: #86efac;
+    background: rgba(22, 163, 74, 0.1);
+    border: 1px solid rgba(22, 163, 74, 0.4);
+    color: #166534;
     font-family: var(--font-mono);
     font-size: 0.78rem;
     letter-spacing: 0.04em;
@@ -1626,18 +1632,18 @@ nav .social a:hover {
     height: 8px;
     margin-right: 0;
     border-radius: 50%;
-    background: #4ade80;
-    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+    background: #16a34a;
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6);
     animation: statusPulse 2.2s ease-out infinite;
     flex-shrink: 0;
 }
 
 @keyframes statusPulse {
     0% {
-        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55);
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5);
     }
     70%, 100% {
-        box-shadow: 0 0 0 9px rgba(74, 222, 128, 0);
+        box-shadow: 0 0 0 9px rgba(22, 163, 74, 0);
     }
 }
 
@@ -1689,7 +1695,7 @@ nav .social a:hover {
     bottom: 28px;
     width: 2px;
     border-radius: 2px;
-    background: linear-gradient(180deg, var(--accent), rgba(167, 139, 250, 0.12) 85%);
+    background: linear-gradient(180deg, var(--accent), rgba(124, 58, 237, 0.12) 85%);
 }
 
 .timeline-item {
@@ -1711,8 +1717,8 @@ nav .social a:hover {
 }
 
 .timeline-item:first-child::before {
-    background: var(--accent);
-    box-shadow: 0 0 0 4px var(--bg), 0 0 16px 2px rgba(167, 139, 250, 0.7);
+    background: var(--cyan);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 16px 2px rgba(34, 211, 238, 0.7);
 }
 
 .timeline-item:hover::before {
@@ -1730,9 +1736,9 @@ nav .social a:hover {
 .featured-card {
     padding: 26px 28px;
     background:
-        linear-gradient(180deg, rgba(167, 139, 250, 0.08), transparent 60%),
+        linear-gradient(180deg, rgba(124, 58, 237, 0.08), transparent 60%),
         var(--surface);
-    border: 1px solid rgba(167, 139, 250, 0.3);
+    border: 1px solid rgba(124, 58, 237, 0.3);
     border-radius: var(--radius-lg);
 }
 
@@ -1742,7 +1748,7 @@ nav .social a:hover {
 
 .featured-card.is-visible:hover {
     border-color: var(--accent);
-    box-shadow: 0 18px 40px -22px rgba(167, 139, 250, 0.55);
+    box-shadow: 0 18px 40px -22px rgba(124, 58, 237, 0.55);
     transform: translateY(-3px);
 }
 
@@ -1811,7 +1817,7 @@ nav .social a:hover {
     border-color: var(--accent);
     background: var(--surface-hover);
     transform: translateY(-3px);
-    box-shadow: 0 16px 32px -22px rgba(167, 139, 250, 0.6);
+    box-shadow: 0 16px 32px -22px rgba(34, 211, 238, 0.5);
 }
 
 .contact-card-icon {
@@ -1882,7 +1888,7 @@ nav .social a:hover {
 /* ---------- About status card ---------- */
 
 .fact-card-status {
-    border-color: rgba(74, 222, 128, 0.3);
+    border-color: rgba(22, 163, 74, 0.4);
 }
 
 /* ---------- Pass progress (Pasta Pass Tracker) ---------- */
@@ -1926,7 +1932,7 @@ nav .social a:hover {
     height: 100%;
     border-radius: 999px;
     background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    box-shadow: 0 0 18px rgba(167, 139, 250, 0.6);
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.5);
     transition: width 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1978,7 +1984,7 @@ nav .social a:hover {
     padding: 10px 16px;
     border-radius: var(--radius-sm);
     background: var(--accent);
-    color: #1c1030;
+    color: var(--on-accent);
     font-weight: 600;
     font-size: 0.9rem;
     transition: top 160ms ease;
@@ -1992,9 +1998,245 @@ nav .social a:hover {
 
 @media (min-width: 901px) {
     nav.nav-glass {
-        background: rgba(10, 14, 20, 0.5);
+        background: rgba(15, 23, 42, 0.5);
         -webkit-backdrop-filter: blur(22px) saturate(1.2);
         backdrop-filter: blur(22px) saturate(1.2);
         border-right-color: rgba(148, 163, 184, 0.16);
+    }
+}
+
+/* ---------- Interaction polish ---------- */
+
+:root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --transition: 180ms var(--ease-out);
+}
+
+/* One visible keyboard ring everywhere */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Cards: the hover lift is quick, not the old 650ms scroll-reveal timing */
+.featured-card.is-visible {
+    transition: transform 200ms var(--ease-out), border-color var(--transition), box-shadow var(--transition);
+}
+
+.contact-card.is-visible {
+    transition: transform 200ms var(--ease-out), border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+/* The sliding nav highlight moves on screen, so it eases in and out */
+.nav-highlight {
+    transition: transform 260ms var(--ease-in-out), height 260ms var(--ease-in-out);
+}
+
+/* Press feedback: pressable things answer the pointer at once */
+.btn:active,
+.nav-resume:active,
+.refresh-btn:active,
+.video-toggle:active,
+.nav-toggle:active,
+.flip-hint:active {
+    transform: scale(0.97);
+    transition-duration: 100ms;
+}
+
+nav ul li a:active,
+nav .social a:active,
+.condiv .social a:active {
+    transform: scale(0.97);
+}
+
+.contact-card.is-visible:active,
+.featured-card.is-visible:active {
+    transform: scale(0.985);
+    transition-duration: 100ms;
+}
+
+/* Touch screens have no real hover, so taps must not leave a lifted card */
+@media (hover: none) {
+    .btn-primary:hover,
+    .fact-card:hover,
+    .widecard:hover,
+    .summarycard:hover,
+    .stat-tile:hover,
+    .contact-row:hover,
+    .visit-row:hover,
+    .featured-card.is-visible:hover,
+    .contact-card.is-visible:hover {
+        transform: none;
+    }
+}
+
+/* Page changes happen constantly, so the route fade is short and eases out */
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.condiv {
+    animation: pageIn 240ms var(--ease-out) both;
+}
+
+.condiv.home {
+    animation: fadeIn 260ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .condiv,
+    .condiv.home {
+        animation: fadeIn 160ms ease both;
+    }
+}
+
+/* An email address is the main contact detail, so it wraps instead of cutting off */
+.contact-card-text strong {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+}
+
+
+/* ---------- Dark surfaces: sidebar, home hero, now-playing card ---------- */
+
+nav,
+.condiv.home,
+.now-playing-card {
+    --bg: #0f172a;
+    --bg-elevated: #0f172a;
+    --surface: #17213b;
+    --surface-hover: #1d2848;
+    --border: rgba(226, 232, 240, 0.12);
+    --border-strong: rgba(226, 232, 240, 0.26);
+    --text: #eef2fa;
+    --text-secondary: #b4bed3;
+    --text-muted: #98a4be;
+    --accent: #a78bfa;
+    --accent-strong: #c4b5fd;
+    --accent-soft: rgba(167, 139, 250, 0.16);
+    --accent-2: #22d3ee;
+    --on-accent: #0f172a;
+    --shadow-lg: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+    --shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Keyboard ring: violet on the light ground, cyan on the navy surfaces */
+nav :focus-visible,
+.condiv.home :focus-visible,
+.now-playing-card :focus-visible {
+    outline-color: var(--accent-2);
+}
+
+/* Two columns only when a card can show a full email address */
+.contact-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+/* Inline code follows the palette instead of a fixed dark chip */
+.condiv code {
+    padding: 2px 7px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    font-size: 0.88em;
+}
+
+.condiv.home code,
+.now-playing-card code {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+}
+
+
+/* ---------- Recently played list ---------- */
+
+.recent {
+    margin-top: 44px;
+    max-width: 580px;
+}
+
+.recent-title {
+    margin-bottom: 14px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.recent-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.recent-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px 10px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color var(--transition), background var(--transition), transform 160ms var(--ease-out);
+}
+
+.recent-row img {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    background: var(--accent-soft);
+}
+
+.recent-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 1px;
+}
+
+.recent-text strong {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.recent-text small {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.recent-row time {
+    flex-shrink: 0;
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+}
+
+.recent-row:active {
+    transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .recent-row:hover {
+        border-color: var(--accent);
+        background: var(--surface-hover);
     }
 }
