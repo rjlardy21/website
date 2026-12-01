@@ -1,6 +1,7 @@
 import React from 'react';
 import Reveal from '../components/Reveal';
 import StatusBadge from '../components/StatusBadge';
+import Icon from '../components/Icon';
 
 const CONTACT_LINKS = [
     { label: 'Email', value: 'ReeceLardyWork@gmail.com', href: 'mailto:ReeceLardyWork@gmail.com', icon: 'fas fa-envelope' },
@@ -46,7 +47,7 @@ function Contact() {
                         {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     >
                         <span className="contact-card-icon">
-                            <i className={link.icon}></i>
+                            <Icon name={link.icon} />
                         </span>
                         <span className="contact-card-text">
                             <small>{link.label}</small>
@@ -60,7 +61,7 @@ function Contact() {
                 href="/Reece_Lardy_Resume.pdf"
                 download="Reece_Lardy_Resume.pdf"
             >
-                <i className="fas fa-download"></i> Download resume
+                <Icon name="fas fa-download" /> Download resume
             </a>
         </div>
     );

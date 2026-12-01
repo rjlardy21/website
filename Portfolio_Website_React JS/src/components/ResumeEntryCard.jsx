@@ -1,5 +1,6 @@
 import React from 'react';
 import Reveal from './Reveal';
+import Icon from './Icon';
 
 function ResumeEntryCard({ entry, index = 0 }) {
     return (
@@ -25,7 +26,7 @@ function ResumeEntryCard({ entry, index = 0 }) {
                     )}
                     {entry.link && (
                         <a className="entry-link" href={entry.link} target="_blank" rel="noopener noreferrer">
-                            View project <i className="fas fa-external-link-alt"></i>
+                            View project <Icon name="fas fa-external-link-alt" />
                         </a>
                     )}
                 </div>

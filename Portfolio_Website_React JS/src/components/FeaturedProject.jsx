@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
+import Icon from './Icon';
 
 function FeaturedProject({ project, index = 0 }) {
     return (
@@ -19,7 +20,7 @@ function FeaturedProject({ project, index = 0 }) {
                 {project.links.map((link) =>
                     link.to ? (
                         <Link key={link.label} className="entry-link" to={link.to}>
-                            {link.label} <i className="fas fa-arrow-right"></i>
+                            {link.label} <Icon name="fas fa-arrow-right" />
                         </Link>
                     ) : (
                         <a
@@ -29,7 +30,7 @@ function FeaturedProject({ project, index = 0 }) {
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            {link.label} <i className="fas fa-external-link-alt"></i>
+                            {link.label} <Icon name="fas fa-external-link-alt" />
                         </a>
                     )
                 )}

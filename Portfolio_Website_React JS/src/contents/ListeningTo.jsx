@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNowPlaying } from '../hooks/useNowPlaying';
+import Icon from '../components/Icon';
 
 const MINUTE = 60 * 1000;
 
@@ -48,7 +49,7 @@ function ListeningTo() {
                         playing. Check back soon.
                     </p>
                     <button type="button" className="refresh-btn" onClick={refresh}>
-                        <i className="fas fa-sync-alt"></i> Try again
+                        <Icon name="fas fa-sync-alt" /> Try again
                     </button>
                 </div>
             )}
@@ -57,7 +58,7 @@ function ListeningTo() {
                 <div className="pass-info-card">
                     <p>Couldn&apos;t reach Spotify ({error}).</p>
                     <button type="button" className="refresh-btn" onClick={refresh}>
-                        <i className="fas fa-sync-alt"></i> Try again
+                        <Icon name="fas fa-sync-alt" /> Try again
                     </button>
                 </div>
             )}
@@ -103,7 +104,7 @@ function ListeningTo() {
                                 rel="noopener noreferrer"
                                 className="entry-link"
                             >
-                                Open in Spotify <i className="fab fa-spotify"></i>
+                                Open in Spotify <Icon name="fab fa-spotify" />
                             </a>
                         )}
                     </div>

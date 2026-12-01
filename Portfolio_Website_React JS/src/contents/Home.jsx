@@ -4,6 +4,7 @@ import profilepic from '../img/reece_photo.webp';
 import profilepicFormal from '../img/reece_headshot.webp';
 import bgVideo from '../img/bg.mp4';
 import { useTypewriter } from '../hooks/useTypewriter';
+import Icon from '../components/Icon';
 
 const ROLES = ['Software Engineer', 'AI Application Developer', 'Full-Stack Developer'];
 
@@ -23,6 +24,31 @@ function Home() {
     const manualSide = useRef(null); // null = auto loop, else true when the back is showing
     const [flipTouched, setFlipTouched] = useState(false);
     const typedRole = useTypewriter(ROLES, { animate: !reducedMotion });
+    const [videoReady, setVideoReady] = useState(false);
+
+    // The 1.9 MB background video is decoration, so it must not compete with the
+    // first paint: wait for the page to finish loading, then a beat longer. Skip
+    // it entirely on Data Saver and slow connections.
+    useEffect(() => {
+        if (reducedMotion) return undefined;
+        const connection = navigator.connection;
+        if (connection && (connection.saveData || /^(slow-2g|2g|3g)$/.test(connection.effectiveType || ''))) {
+            return undefined;
+        }
+        let timer;
+        const start = () => {
+            timer = setTimeout(() => setVideoReady(true), 800);
+        };
+        if (document.readyState === 'complete') {
+            start();
+        } else {
+            window.addEventListener('load', start, { once: true });
+        }
+        return () => {
+            clearTimeout(timer);
+            window.removeEventListener('load', start);
+        };
+    }, [reducedMotion]);
 
     useEffect(() => {
         const video = videoRef.current;
@@ -33,7 +59,7 @@ function Home() {
             const playing = video.play();
             if (playing && playing.catch) playing.catch(() => {});
         }
-    }, [videoPaused]);
+    }, [videoPaused, videoReady]);
 
     // Dip the video to dark for a moment at each end of the clip so the loop
     // point is a soft fade instead of a visible jump.
@@ -55,7 +81,7 @@ function Home() {
             cancelAnimationFrame(frame);
             video.style.opacity = '1';
         };
-    }, [videoPaused]);
+    }, [videoPaused, videoReady]);
 
     // Click/tap/Enter flips the photo by hand: freeze the auto animation on the
     // side currently showing, then rotate to the other side.
@@ -80,7 +106,7 @@ function Home() {
     return (
         <div className="condiv home">
             <div className="hero-video-bg" aria-hidden="true">
-                {!reducedMotion && (
+                {!reducedMotion && videoReady && (
                     <video
                         ref={videoRef}
                         className="hero-video"
@@ -97,28 +123,28 @@ function Home() {
             </div>
             <div className="hero-content">
                 <div className="hero-text">
-                    <h1 className="hero-name reveal" style={{ '--delay': '120ms' }}>
+                    <h1 className="hero-name reveal" style={{ '--delay': '40ms' }}>
                         Reece Lardy
                     </h1>
-                    <div className="hero-role reveal" style={{ '--delay': '220ms' }}>
+                    <div className="hero-role reveal" style={{ '--delay': '100ms' }}>
                         <span className="sr-only">{ROLES.join(', ')}</span>
                         <span className="typingeffect" aria-hidden="true">
                             <span className="typed-text">{typedRole}</span>
                             <span className={`typed-cursor${reducedMotion ? ' is-static' : ''}`}></span>
                         </span>
                     </div>
-                    <p className="hero-tagline reveal" style={{ '--delay': '320ms' }}>
+                    <p className="hero-tagline reveal" style={{ '--delay': '160ms' }}>
                         Software engineer and startup co-founder with 5+ years turning ambiguous
                         business problems into shipped production platforms on Azure and AWS, now
                         focused on agentic developer tooling.
                     </p>
-                    <div className="hero-actions reveal" style={{ '--delay': '440ms' }}>
+                    <div className="hero-actions reveal" style={{ '--delay': '240ms' }}>
                         <a
                             className="btn btn-primary btn-lg"
                             href="/Reece_Lardy_Resume.pdf"
                             download="Reece_Lardy_Resume.pdf"
                         >
-                            <i className="fas fa-download"></i> Download resume
+                            <Icon name="fas fa-download" /> Download resume
                         </a>
                         <Link className="btn btn-secondary" to="/contact">
                             Get in touch
@@ -178,7 +204,7 @@ function Home() {
                     aria-label={videoPaused ? 'Play background video' : 'Pause background video'}
                     aria-pressed={videoPaused}
                 >
-                    <i className={videoPaused ? 'fas fa-play' : 'fas fa-pause'}></i>
+                    <Icon name={videoPaused ? 'fas fa-play' : 'fas fa-pause'} />
                 </button>
             )}
         </div>

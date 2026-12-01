@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import Navitem from './Navitem';
 import Social from './Social';
-import headshot from '../img/reece_headshot.webp';
+import headshot from '../img/reece_avatar.webp';
+import Icon from './Icon';
 
 const NAV_ITEMS = [
     { item: 'Home', tolink: '/', icon: 'fas fa-home', exact: true },
@@ -88,7 +89,7 @@ function Navbar() {
                         aria-expanded={menuOpen}
                         onClick={() => setMenuOpen((open) => !open)}
                     >
-                        <i className={menuOpen ? 'fas fa-times' : 'fas fa-bars'}></i>
+                        <Icon name={menuOpen ? 'fas fa-times' : 'fas fa-bars'} />
                     </button>
                 </div>
                 <div className="nav-collapsible">
@@ -124,7 +125,7 @@ function Navbar() {
                     </ul>
                     <div className="nav-foot">
                         <a className="nav-resume" href="/Reece_Lardy_Resume.pdf" download="Reece_Lardy_Resume.pdf">
-                            <i className="fas fa-download"></i> Download resume
+                            <Icon name="fas fa-download" /> Download resume
                         </a>
                         <Social />
                     </div>

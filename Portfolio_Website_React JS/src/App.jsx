@@ -9,7 +9,6 @@ import Education from './contents/Education';
 import Experience from './contents/Experience';
 import Projects from './contents/Projects';
 import Contact from './contents/Contact';
-import Resume from './contents/Resume';
 import PastaPassTracker from './contents/PastaPassTracker';
 import ListeningTo from './contents/ListeningTo';
 
@@ -34,9 +33,6 @@ function App() {
                         </Route>
                         <Route path="/projects">
                             <Projects />
-                        </Route>
-                        <Route path="/resume">
-                            <Resume />
                         </Route>
                         <Route path="/contact">
                             <Contact />

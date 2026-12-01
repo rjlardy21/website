@@ -1,5 +1,6 @@
 import React from 'react';
 import { parseVisitDate } from '../utils/visitDates';
+import Icon from './Icon';
 
 // The sheet is typed by hand, so tidy the display text (trim, collapse
 // whitespace, consistent casing) without changing what was actually entered.
@@ -85,23 +86,23 @@ function VisitRow({ visit, parsed }) {
 
             <p className="visit-meta">
                 <span>
-                    <i className="fas fa-utensil-spoon"></i>
+                    <Icon name="fas fa-utensil-spoon" />
                     {soup.name}
                     {soup.count > 1 ? ` ×${soup.count}` : ''}
                 </span>
                 <span>
-                    <i className="fas fa-user-friends"></i>
+                    <Icon name="fas fa-user-friends" />
                     {capFirst(visit.withWho) || 'Unknown'}
                 </span>
                 {visit.timesRecognized > 0 && (
                     <span>
-                        <i className="fas fa-user-tie"></i>
+                        <Icon name="fas fa-user-tie" />
                         Recognized {visit.timesRecognized}&times;
                     </span>
                 )}
                 {visit.weight != null && (
                     <span>
-                        <i className="fas fa-weight"></i>
+                        <Icon name="fas fa-weight" />
                         {visit.weight} lbs
                     </span>
                 )}
